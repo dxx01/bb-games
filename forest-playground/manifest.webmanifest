@@ -1,0 +1,16 @@
+{
+  "name": "森林游乐园",
+  "short_name": "森林游乐园",
+  "description": "汉字乐园、拼图、翻牌、图形分类、迷宫寻宝、数字数学、地鼠躲猫猫和小画家。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff6dd",
+  "theme_color": "#71cfee",
+  "icons": [
+    { "src": "art/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "art/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

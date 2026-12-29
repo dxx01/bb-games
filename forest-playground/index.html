@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6bd3ed">
+<title>森林游乐园</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="森林游乐园">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="art/icon-192.png">
+<link rel="apple-touch-icon" href="art/icon-180.png">
+<link rel="stylesheet" href="assets.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="han.css"></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="parents" viewBox="0 0 32 32"><circle cx="11" cy="10" r="5"/><circle cx="23" cy="15" r="3.5"/><path d="M3 26C3 14 19 14 19 26M19 23Q27 17 29 26"/></symbol>
+  <symbol id="speaker" viewBox="0 0 32 32"><path d="M4 11H9L16 5V27L9 21H4ZM21 11Q26 16 21 21M25 7Q33 16 25 25"/></symbol>
+  <symbol id="silent" viewBox="0 0 32 32"><path d="M4 11H9L16 5V27L9 22H4ZM21 12L29 20M29 12L21 20"/></symbol>
+  <symbol id="arrow" viewBox="0 0 32 32"><path d="M5 16H27M17 6L27 16L17 26"/></symbol>
+  <symbol id="lamp" viewBox="0 0 32 32"><path d="M12 22C12 18 6 17 6 11A10 10 0 0 1 26 11C26 17 20 18 20 22ZM13 27H19" fill="#ffcc42"/></symbol>
+  <symbol id="key" viewBox="0 0 32 32"><circle cx="21" cy="10" r="7" fill="#ffd95e"/><path d="M16 15L5 26L9 30M10 21L14 25"/></symbol>
+  <symbol id="treasure" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="21" rx="5" fill="#e78232"/><path d="M4 15H28"/><rect x="13" y="12" width="6" height="7" rx="2" fill="#ffed6e"/></symbol>
+  <symbol id="stop" viewBox="0 0 32 32"><path d="M10 7V25M22 7V25" stroke-width="6"/></symbol>
+  <symbol id="go" viewBox="0 0 32 32"><path d="M9 6Q9 3 12 5L27 14Q30 16 27 18L12 27Q9 29 9 26Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="close" viewBox="0 0 32 32"><path d="M8 8L24 24M24 8L8 24" stroke-width="4"/></symbol>
+  <symbol id="undo-icon" viewBox="0 0 32 32"><path d="M12 5L4 13L12 21M4 13H20A7 7 0 0 1 20 27H14"/></symbol>
+  <symbol id="redo-icon" viewBox="0 0 32 32"><path d="M20 5L28 13L20 21M28 13H12A7 7 0 0 0 12 27H18"/></symbol>
+  <symbol id="eraser-icon" viewBox="0 0 32 32"><path d="M5 22Q3 20 5 18L17 5Q19 3 21 5L28 11Q30 13 28 15L16 28H11Z" fill="#ffa6b8"/><path d="M11 12L23 22M15 28H29"/></symbol>
+  <symbol id="check" viewBox="0 0 32 32"><path stroke-width="5" d="M5 16L13 24L27 8"/></symbol>
+  <symbol id="plus" viewBox="0 0 32 32"><path stroke-width="5" d="M5 16H27M16 5V27"/></symbol>
+  <symbol id="gallery-icon" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="4" fill="#9ce5ff"/><circle cx="21" cy="11" r="3" fill="#ffe165" stroke-width="2"/><path d="M4 24L12 14L18 21L22 17L29 25V27H4Z" fill="#84d578" stroke-width="2"/></symbol>
+</svg>
+<main id="lobby">
+  <header><button class="pill stars" id="balance" aria-label="我的贴纸"></button><h1 aria-label="森林游乐园"></h1>
+  <button class="pill" id="parent" aria-label="家长入口"><svg><use href="#parents"/></svg><span>家长</span></button></header>
+  <nav aria-label="选择游戏"></nav>
+</main>
+<main id="play" hidden>
+  <header>
+    <button id="pause" class="pill" aria-label="暂停"><svg><use href="#stop"/></svg></button>
+    <div class="pill progress"><progress max="1" value="0"></progress><b></b></div>
+    <button id="gallery" class="pill" hidden><svg><use href="#gallery-icon"/></svg>换图</button>
+    <button id="voice" class="pill" aria-label="重听指引"></button>
+    <button id="hint" class="pill" aria-label="提示"><svg><use href="#lamp"/></svg></button>
+  </header>
+  <div id="task" aria-live="polite"></div>
+  <section id="board"></section>
+</main>
+<dialog aria-labelledby="heading"></dialog>
+<div id="effects" aria-hidden="true"></div>
+<script src="drawings.js"></script>
+<script src="paint.js"></script>
+<script src="games.js"></script>
+<script src="han-data.js"></script>
+<script src="han.js"></script>
+<script src="han-art.js"></script>
+<script src="boards.js"></script>
+<script src="audio.js"></script>
+<script src="han-view.js"></script>
+<script src="app.js"></script></body></html>

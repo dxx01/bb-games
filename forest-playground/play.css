@@ -1,0 +1,146 @@
+/* 主题与记录 */
+.themes button,.levels button{position:relative}
+.themes button b{position:absolute;bottom:2px;left:2px;right:2px;font-size:clamp(12px,3.5vw,15px);background:#fffbedeb;border-radius:0 0 14px 14px;line-height:1.48}
+.themes button i{background-position:50% 35%}
+.level-math,.level-mole,.level-sort{grid-template-columns:repeat(2,minmax(0,1fr))}
+.levels button{gap:.32em}
+.levels .pic,.levels svg{width:1.55em;height:1.55em;border-radius:6px;flex:none}
+.masterpiece{position:relative;width:min(64vw,37dvh,288px);aspect-ratio:1;margin:auto}
+.masterpiece .pic:first-child{width:100%;height:100%;background-size:cover;animation:pop .5s}
+.masterpiece .pic:last-child{position:absolute;width:36%;height:36%;right:-12%;bottom:-7%;transform:rotate(14deg)}
+@media (max-width:365px){
+  .level-maze button{flex-direction:column}
+  .levels .pic,.levels svg{width:1.25em;height:1.25em}
+}
+.cleared::after{content:"";position:absolute;right:-4px;top:-6px;width:26px;height:26px;background:var(--star) center/contain no-repeat}
+.album{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.album span{aspect-ratio:1;background:#fff;overflow:hidden;border-radius:14px;box-shadow:0 3px #dfbd85}
+.album .locked{filter:grayscale(1);opacity:.33}
+dialog:has(.themes){width:min(96vw,500px)}
+@media (max-height:530px) and (orientation:landscape){
+  dialog:has(.prize){
+    width:min(92vw,630px);display:grid;grid-template-columns:44% 1fr;
+    align-items:center;column-gap:5%;padding:16px 22px 20px
+  }
+  dialog:has(.prize):not([open]){display:none}
+  .prize{grid-area:1/1/5/2;align-items:center;gap:4%}
+  .prize:not(.masterpiece) .pic{width:47%;height:auto;aspect-ratio:1}
+  .masterpiece{width:min(33vw,58dvh)}
+  dialog:has(.prize) h2{padding:0 18px;margin-bottom:0}
+  dialog:has(.prize) p{margin:6px 0}
+  dialog:has(.prize) button:not(.close){margin-top:8px}
+  dialog:has(.levels){width:min(94vw,860px);padding:10px 16px 16px}
+  dialog:has(.levels) h2{margin-bottom:6px}
+  dialog:has(.levels) p{margin:6px}
+  .themes{display:flex;justify-content:center;margin:10px 0;gap:9px}
+  .themes button{width:min(10vw,17dvh)}
+  .themes button b{font-size:11px}
+  .level-puzzle{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .level-math{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .levels.level-pairs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  dialog #resume{margin:2px 0 4px;font-size:17px;padding:4px}
+}
+
+/* 六片的格子是 3 列 2 行，候选碎片沿用原图比例。 */
+.puzzle:has(:nth-child(6):last-child)+.tray{width:min(30cqw,41cqh)}
+.puzzle:has(:nth-child(6):last-child)+.tray button,.ghost.tall{aspect-ratio:2/3}
+@container (aspect-ratio < 1){
+  .puzzle:has(:nth-child(6):last-child)+.tray{width:min(89cqw,38cqh)}
+}
+
+/* 图形分类 */
+.block.size-0{width:29%;height:29%}
+.block.size-1{width:49%;height:49%}
+.bins button:only-child{width:min(63cqw,74cqh);height:min(24cqw,23cqh);border-radius:22px;gap:6%;font-size:clamp(18px,5cqmin,34px)}
+.bins button:only-child .pic{width:30%}
+.sorting .pile button:has(.pic){overflow:hidden}
+.pile .pic,.ghost .pic{border-radius:9px}
+@container (aspect-ratio < 1){
+  .pile button{width:min(27cqw,19cqh)}
+  .sorting{gap:4cqmin}
+}
+
+/* 迷宫 */
+#play[data-world="space"]{background:linear-gradient(#3b306744,#5a226a55),var(--space) center/cover}
+#play[data-world="castle"]{background:linear-gradient(#fcf0cc44,#feecdf55),var(--castle) center/cover}
+#play[data-world="puzzle"]{background:linear-gradient(#fff4ca55,#fbfacb66),var(--puzzle) center/cover}
+#play[data-world]:not([data-world=""]) #task{padding:4px 1em;border-radius:18px;background:#fff9e5f2}
+.map{background:#fff9df;--edge:#438545;--trail:#a6d39a}
+.map>i{border-color:var(--edge)}
+.map>i.trail::after{content:"";width:23%;aspect-ratio:1;border-radius:50%;background:var(--trail)}
+.map>i.target{background:#ffe279;border-radius:0}
+.map>i.player{background:#caf5c5}
+.map .pic{border-radius:35%}
+.space-path .map{--edge:#585299;--trail:#a597ed;background:#eeeeff;border-color:var(--edge)}
+.castle-path .map{--edge:#a65e32;--trail:#efba90;background:#fff1d4;border-color:var(--edge)}
+.puzzle-path .map{--edge:#197d82;--trail:#80c6bb;background:#fdffe9;border-color:var(--edge)}
+.controls,.mission{display:flex;align-items:center;justify-content:center;gap:2cqmin}
+.controls{flex-direction:column}
+.mission{border:3px solid #fff;border-radius:30px;padding:5px 10px;background:#fff6d9;box-shadow:0 3px #d8914b}
+.mission span{width:clamp(27px,7cqmin,60px);height:clamp(27px,7cqmin,60px);display:grid;place-items:center;opacity:.45}
+.mission svg{width:100%;height:100%}
+.mission .now{opacity:1;outline:3px solid orange;border-radius:50%;background:#ffde6a}
+.mission .found{opacity:1;background:#a6e88c;border-radius:50%}
+@container (aspect-ratio < 1){
+  .controls{flex-direction:row}
+  .mission{flex-direction:column;padding:10px 5px}
+  .map{width:min(95cqw,53cqh)}
+}
+
+/* 数一数、选一组、比多少与拆分演示 */
+.fruit{width:min(89cqw,111cqh)}
+.fruit button,.sets button .pic{position:relative}
+.fruit button{width:18%;aspect-ratio:1}
+.fruit button .pic{width:100%;height:100%}
+.cube{background:linear-gradient(145deg,#7fdfee,#309edd);box-shadow:inset 0 -9px #176cab,inset -9px 0 #1982bd;border-radius:17%;scale:.83;transform:rotate(-7deg)}
+.cube::after{content:"";position:absolute;left:15%;top:15%;width:35%;height:12%;border-radius:3em;background:white}
+.fruit b,.sum small{display:grid;place-items:center;position:absolute;bottom:0;right:0;border-radius:50%;width:1.55em;height:1.55em;background:#238251;color:white;font-size:clamp(13px,3.6cqmin,29px);box-shadow:0 0 0 2px white}
+.sum small,.step{animation:reveal .3s calc(var(--i)*.21s) both}
+@keyframes reveal{from{opacity:0;transform:scale(.6)}}
+.sum small{background:#bd5812}
+.answers{grid-template-columns:repeat(var(--choices),1fr)}
+.ask{display:flex;align-items:center;justify-content:center;font-size:clamp(24px,8cqmin,54px)}
+.ask .pic{width:1.75em;height:1.75em}
+.sets{gap:2cqmin}
+.sets button{width:min(28cqw,39cqh);height:min(39cqw,52cqh);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:24%;align-content:center;padding:1cqmin;border:2px solid #eecb93}
+.compare .sets button{width:min(42cqw,55cqh);height:min(55cqw,55cqh)}
+.sets .pic{min-height:0}
+.sets small{font-size:clamp(11px,2.6cqmin,23px)}
+.group{width:min(39cqw,52cqh);gap:.48cqmin}
+.group .pic,.ten{width:16%}
+.model:has(.step){flex-direction:column;padding:2cqmin 0}
+.snacks{display:flex;width:min(88cqw,92cqh);gap:1cqmin;flex-wrap:wrap;justify-content:center}
+.snacks span{position:relative;width:17%;aspect-ratio:1}
+.snacks .arrive{animation:join .45s calc(.3s + var(--i)*.15s) both}
+.snacks .leave .pic{opacity:.28;animation:take .4s calc(.4s + var(--i)*.14s) backwards}
+.snacks .leave:after{content:"";position:absolute;inset:47% 0;background:#b13226;border-radius:9px;rotate:-45deg;animation:reveal .25s calc(.4s + var(--i)*.14s) backwards}
+@keyframes take{from{opacity:1}}
+@keyframes join{from{opacity:0;transform:translate(50%,-35%)}}
+.step{padding:.14em .62em;border-radius:15px;background:#ffedba;font-size:clamp(20px,6cqmin,42px);animation-delay:calc(var(--i)*.8s)}
+.step:last-child{background:#d5efbc}
+@container (aspect-ratio < 1){
+  .sum{padding:6cqmin 0 8cqmin;gap:7cqmin}
+  .sum strong{font-size:13cqmin}
+  .sets button{width:29cqmin;height:47cqmin}
+  .group .pic,.ten{width:18%}
+}
+
+.flipping{animation:flip .24s ease-out}
+.snapped{animation:pop .31s}
+.new-task{animation:appear .24s}
+.moles button .pic:nth-child(2){animation:peek .22s ease-out}
+@keyframes flip{from{transform:rotateY(90deg)}}
+@keyframes peek{from{transform:translateY(30%) scale(.5);opacity:.3}}
+#effects { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden }
+#effects i {
+  position: absolute; width: 22px; height: 22px;
+  background: #ffb111; animation: burst .65s ease-out forwards;
+  clip-path: polygon(50% 0,64% 34%,100% 38%,72% 63%,80% 100%,50% 81%,20% 100%,28% 63%,0 38%,36% 34%);
+}
+#effects i:nth-child(3n) { background: #fff }
+#effects i:nth-child(3n+1) { background: #ff7541 }
+@keyframes burst {
+  0% { opacity: 0 }
+  20% { opacity: 1 }
+  100% { transform: translate(var(--x),var(--y)) rotate(130deg) scale(.45); opacity: 0 }
+}
