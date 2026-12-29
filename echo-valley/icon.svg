@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b224a"/>
+      <stop offset="58%" stop-color="#6b5692"/>
+      <stop offset="100%" stop-color="#f2b39c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffd884" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#sky)"/>
+  <circle cx="96" cy="60" r="56" fill="url(#glow)"/>
+  <!-- Monument Valley isometric tower -->
+  <polygon points="96,46 138,70 96,94 54,70" fill="#fff7f0"/>
+  <polygon points="54,70 96,94 96,158 54,134" fill="#5e4b8a"/>
+  <polygon points="96,94 138,70 138,134 96,158" fill="#e69e8e"/>
+  <!-- Pointed arch doorway -->
+  <path d="M84,151 L84,116 Q84,102 96,95 Q108,102 108,116 L108,151 Z" fill="#1e2249" opacity="0.72"/>
+  <!-- Floating golden star diamond -->
+  <polygon points="96,26 105,40 96,54 87,40" fill="#ffe694"/>
+  <!-- Small Skykid silhouette & halo -->
+  <polygon points="96,60 104,78 88,78" fill="#fffdf8"/>
+  <circle cx="96" cy="57" r="4.2" fill="#23243a"/>
+  <circle cx="96" cy="57" r="3" fill="#fffdf6"/>
+  <!-- Twinkling stars -->
+  <circle cx="42" cy="44" r="2.2" fill="#fff8d6" opacity="0.85"/>
+  <circle cx="150" cy="40" r="2.5" fill="#fff8d6" opacity="0.9"/>
+  <circle cx="156" cy="82" r="1.8" fill="#d8f6ff" opacity="0.75"/>
+</svg>
